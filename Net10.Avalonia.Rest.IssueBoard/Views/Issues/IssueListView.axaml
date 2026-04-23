@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Net10.Avalonia.Rest.IssueBoard.ViewModels.Issues"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="Net10.Avalonia.Rest.IssueBoard.Views.Issues.IssueListView"
+             x:DataType="vm:IssueListViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <!-- Header -->
+    <TextBlock Grid.Row="0" Text="課題一覧" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+    <!-- Content -->
+    <StackPanel Grid.Row="1">
+      <TextBlock Text="{Binding ErrorMessage}" Foreground="Red"
+                 IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                 Margin="0,0,0,8"/>
+      <TextBlock Text="読み込み中..." IsVisible="{Binding IsLoading}" Margin="0,0,0,8"/>
+
+      <DataGrid x:Name="IssueGrid"
+                ItemsSource="{Binding Issues}"
+                IsReadOnly="True"
+                SelectionMode="Single"
+                GridLinesVisibility="Horizontal"
+                VerticalScrollBarVisibility="Auto"
+                HorizontalScrollBarVisibility="Auto"
+                MaxHeight="480"
+                AutoGenerateColumns="False"
+                DoubleTapped="IssueGrid_DoubleTapped">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="記入者氏名"   Binding="{Binding AuthorName}"   Width="110"/>
+          <DataGridTextColumn Header="登録日時"     Binding="{Binding CreatedAt}"    Width="130"/>
+          <DataGridTextColumn Header="カテゴリ"     Binding="{Binding Category}"     Width="100"/>
+          <DataGridTextColumn Header="課題タイトル" Binding="{Binding Title}"        Width="200"/>
+          <DataGridTextColumn Header="状況"         Binding="{Binding Status}"       Width="110"/>
+          <DataGridTextColumn Header="解決担当者"   Binding="{Binding ResolverName}" Width="110"/>
+          <DataGridTextColumn Header="最終結果日時" Binding="{Binding ResolvedAt}"   Width="130"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </StackPanel>
+
+    <!-- Buttons -->
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,16,0,0">
+      <Button Content="課題登録" Command="{Binding CreateCommand}" Width="100"/>
+      <Button Content="終了"     Command="{Binding ExitCommand}"   Width="100"/>
+    </StackPanel>
+
+  </Grid>
+</UserControl>

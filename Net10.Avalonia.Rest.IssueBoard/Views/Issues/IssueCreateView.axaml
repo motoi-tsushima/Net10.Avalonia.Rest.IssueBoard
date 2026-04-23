@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Net10.Avalonia.Rest.IssueBoard.ViewModels.Issues"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="Net10.Avalonia.Rest.IssueBoard.Views.Issues.IssueCreateView"
+             x:DataType="vm:IssueCreateViewModel">
+
+  <Grid RowDefinitions="*,Auto" Margin="16">
+
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" MaxWidth="700">
+
+        <TextBlock Text="課題新規登録" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red"
+                   IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="記入者氏名:" FontWeight="SemiBold"/>
+          <StackPanel Grid.Row="0" Grid.Column="1">
+            <TextBox Text="{Binding AuthorName}" MaxLength="50"/>
+            <TextBlock Text="{Binding AuthorNameError}" Foreground="Red" FontSize="11"
+                       IsVisible="{Binding AuthorNameError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          </StackPanel>
+
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="カテゴリ:" FontWeight="SemiBold"/>
+          <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding Category}" MaxLength="30"/>
+
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="課題タイトル:" FontWeight="SemiBold"/>
+          <StackPanel Grid.Row="2" Grid.Column="1">
+            <TextBox Text="{Binding Title}" MaxLength="100"/>
+            <TextBlock Text="{Binding TitleError}" Foreground="Red" FontSize="11"
+                       IsVisible="{Binding TitleError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          </StackPanel>
+
+          <TextBlock Grid.Row="3" Grid.Column="0" Text="課題の文面:" FontWeight="SemiBold" VerticalAlignment="Top"/>
+          <StackPanel Grid.Row="3" Grid.Column="1">
+            <TextBox Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap"
+                     MaxLength="2000" Height="150" MaxHeight="150"/>
+            <TextBlock Text="{Binding DescriptionError}" Foreground="Red" FontSize="11"
+                       IsVisible="{Binding DescriptionError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          </StackPanel>
+
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Buttons -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,16,0,0">
+      <Button Content="登録" Command="{Binding CreateCommand}" Width="100" IsEnabled="{Binding !IsBusy}"/>
+      <Button Content="戻る" Command="{Binding BackCommand}"   Width="100"/>
+    </StackPanel>
+
+  </Grid>
+</UserControl>
